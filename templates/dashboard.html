@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard — CuidaApp{% endblock %}
+{% block conteudo %}
+
+<div class="page-header">
+  <h2>Olá, {{ session.usuario_nome }} 👋</h2>
+  <p class="subtitulo">{{ data_hoje }}</p>
+</div>
+
+<div class="cards-grid">
+
+  <!-- Card Checklist -->
+  <div class="card">
+    <div class="card-icone">✅</div>
+    <div class="card-corpo">
+      <h3>Checklist de hoje</h3>
+      <div class="progresso-barra">
+        <div class="progresso-fill" style="width: {{ (total_feitos / total_tarefas * 100)|int }}%"></div>
+      </div>
+      <p class="card-stat">{{ total_feitos }}/{{ total_tarefas }} tarefas</p>
+    </div>
+    <a href="{{ url_for('checklist.checklist') }}" class="card-link">Ver checklist →</a>
+  </div>
+
+  <!-- Card Diário -->
+  <div class="card">
+    <div class="card-icone">📓</div>
+    <div class="card-corpo">
+      <h3>Diário de saúde</h3>
+      {% if ultimo_diario %}
+        <p class="card-stat">
+          Humor: {{ ultimo_diario['humor'] }}/5 •
+          Sono: {{ ultimo_diario['sono'] }}h •
+          Dor: {{ ultimo_diario['dor'] }}/5
+        </p>
+        <p class="card-data">{{ ultimo_diario['data'] }}</p>
+      {% else %}
+        <p class="card-vazio">Nenhum registro ainda</p>
+      {% endif %}
+    </div>
+    <a href="{{ url_for('diario.diario') }}" class="card-link">Registrar dia →</a>
+  </div>
+
+  <!-- Card Remédios -->
+  <div class="card">
+    <div class="card-icone">💊</div>
+    <div class="card-corpo">
+      <h3>Remédios</h3>
+      {% if remedios %}
+        <p class="card-stat">{{ remedios|length }} remédio(s) ativo(s)</p>
+        {% for r in remedios[:3] %}
+          <p class="card-item">• {{ r['nome'] }} — {{ r['horarios'] }}</p>
+        {% endfor %}
+      {% else %}
+        <p class="card-vazio">Nenhum remédio cadastrado</p>
+      {% endif %}
+    </div>
+    <a href="{{ url_for('remedios.remedios') }}" class="card-link">Gerenciar →</a>
+  </div>
+
+  <!-- Card Humor da semana -->
+  <div class="card card-largo">
+    <div class="card-icone">📊</div>
+    <div class="card-corpo">
+      <h3>Humor — últimos 7 dias</h3>
+      {% if humor_semana %}
+        <div class="mini-grafico">
+          {% for reg in humor_semana %}
+            <div class="barra-container" title="{{ reg['data'] }}">
+              <div class="barra-humor"
+                style="height: {{ (reg['humor'] / 5 * 80)|int }}px;
+                       background: {% if reg['humor'] >= 4 %}#4ade80{% elif reg['humor'] >= 3 %}#facc15{% else %}#f87171{% endif %}">
+              </div>
+              <span class="barra-label">{{ reg['data'][8:] }}/{{ reg['data'][5:7] }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="card-vazio">Registre dias no diário para ver o gráfico</p>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

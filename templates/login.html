@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Login — CuidaApp{% endblock %}
+{% block conteudo %}
+<div class="auth-box">
+  <div class="auth-header">
+    <div class="auth-icone">🩺</div>
+    <h1>CuidaApp</h1>
+    <p>Seu assistente de cuidados</p>
+  </div>
+
+  <form method="POST" class="form">
+    <div class="campo">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="seu@email.com" required autofocus>
+    </div>
+    <div class="campo">
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" name="senha" placeholder="••••••" required>
+    </div>
+    <button type="submit" class="btn-primario">Entrar</button>
+  </form>
+
+  <p class="auth-link">
+    Não tem conta? <a href="{{ url_for('auth.cadastro') }}">Cadastre-se</a>
+  </p>
+</div>
+{% endblock %}

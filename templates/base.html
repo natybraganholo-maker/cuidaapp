@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}CuidaApp{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% if session.usuario_id %}
+  <nav class="navbar">
+    <div class="nav-brand">🩺 CuidaApp</div>
+    <div class="nav-links">
+      <a href="{{ url_for('dashboard.dashboard') }}" class="{% if request.endpoint == 'dashboard.dashboard' %}ativo{% endif %}">Dashboard</a>
+      <a href="{{ url_for('checklist.checklist') }}" class="{% if request.blueprint == 'checklist' %}ativo{% endif %}">Checklist</a>
+      <a href="{{ url_for('remedios.remedios') }}" class="{% if request.blueprint == 'remedios' %}ativo{% endif %}">Remédios</a>
+      <a href="{{ url_for('diario.diario') }}" class="{% if request.blueprint == 'diario' %}ativo{% endif %}">Diário</a>
+    </div>
+    <div class="nav-usuario">
+      <span>{{ session.usuario_nome }}</span>
+      <a href="{{ url_for('auth.logout') }}" class="btn-sair">Sair</a>
+    </div>
+  </nav>
+  {% endif %}
+
+  <main class="container">
+
+    {# Mensagens flash #}
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% if msgs %}
+        <div class="mensagens">
+          {% for categoria, msg in msgs %}
+            <div class="msg msg-{{ categoria }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

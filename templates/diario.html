@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block titulo %}Diário — CuidaApp{% endblock %}
+{% block conteudo %}
+
+<div class="page-header">
+  <h2>📓 Diário de saúde</h2>
+  <p class="subtitulo">{{ hoje }}</p>
+</div>
+
+<div class="form-card">
+  <h3>Registro de hoje</h3>
+  <form method="POST" class="form">
+
+    <div class="campo">
+      <label>Humor (1 = muito triste, 5 = muito bem)</label>
+      <div class="escala-botoes">
+        {% for v in range(1,6) %}
+          <label class="escala-opcao">
+            <input type="radio" name="humor" value="{{ v }}"
+              {% if registro_hoje and registro_hoje['humor'] == v %}checked
+              {% elif not registro_hoje and v == 3 %}checked{% endif %}>
+            <span>{{ v }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>Apetite (1 = recusou comer, 5 = excelente)</label>
+      <div class="escala-botoes">
+        {% for v in range(1,6) %}
+          <label class="escala-opcao">
+            <input type="radio" name="apetite" value="{{ v }}"
+              {% if registro_hoje and registro_hoje['apetite'] == v %}checked
+              {% elif not registro_hoje and v == 3 %}checked{% endif %}>
+            <span>{{ v }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>Mobilidade (1 = acamado, 5 = independente)</label>
+      <div class="escala-botoes">
+        {% for v in range(1,6) %}
+          <label class="escala-opcao">
+            <input type="radio" name="mobilidade" value="{{ v }}"
+              {% if registro_hoje and registro_hoje['mobilidade'] == v %}checked
+              {% elif not registro_hoje and v == 3 %}checked{% endif %}>
+            <span>{{ v }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>Horas de sono</label>
+      <input type="number" name="sono" min="0" max="24" step="0.5"
+        value="{{ registro_hoje['sono'] if registro_hoje else 7 }}">
+    </div>
+
+    <div class="campo">
+      <label>Nível de dor (0 = sem dor, 5 = insuportável)</label>
+      <div class="escala-botoes">
+        {% for v in range(0,6) %}
+          <label class="escala-opcao">
+            <input type="radio" name="dor" value="{{ v }}"
+              {% if registro_hoje and registro_hoje['dor'] == v %}checked
+              {% elif not registro_hoje and v == 0 %}checked{% endif %}>
+            <span>{{ v }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>Observações (opcional)</label>
+      <textarea name="observacao" placeholder="Como foi o dia?">{{ registro_hoje['observacao'] if registro_hoje and registro_hoje['observacao'] else '' }}</textarea>
+    </div>
+
+    <button type="submit" class="btn-primario">Salvar registro</button>
+  </form>
+</div>
+
+{% if historico %}
+<div class="historico-diario">
+  <h3>Histórico recente</h3>
+  <table class="tabela">
+    <thead>
+      <tr><th>Data</th><th>Humor</th><th>Apetite</th><th>Sono</th><th>Dor</th></tr>
+    </thead>
+    <tbody>
+      {% for reg in historico %}
+      <tr>
+        <td>{{ reg['data'][8:] }}/{{ reg['data'][5:7] }}</td>
+        <td>{{ reg['humor'] }}/5</td>
+        <td>{{ reg['apetite'] }}/5</td>
+        <td>{{ reg['sono'] }}h</td>
+        <td>{{ reg['dor'] }}/5</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Checklist — CuidaApp{% endblock %}
+{% block conteudo %}
+
+<div class="page-header">
+  <h2>✅ Checklist do dia</h2>
+  <p class="subtitulo">{{ hoje }}</p>
+</div>
+
+<form method="POST" class="form-checklist">
+  {% set categorias = tarefas | groupby('categoria') %}
+  {% for categoria, itens in categorias %}
+    <div class="checklist-grupo">
+      <h3 class="grupo-titulo">{{ categoria }}</h3>
+      {% for tarefa in itens %}
+        <label class="checklist-item {% if tarefa.id in ids_feitos %}feito{% endif %}">
+          <input type="checkbox" name="{{ tarefa.id }}"
+            {% if tarefa.id in ids_feitos %}checked{% endif %}>
+          <span class="checkmark"></span>
+          <span class="tarefa-nome">{{ tarefa.nome }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  <button type="submit" class="btn-primario">Salvar checklist</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block titulo %}Remédios — CuidaApp{% endblock %}
+{% block conteudo %}
+
+<div class="page-header">
+  <h2>💊 Remédios</h2>
+</div>
+
+<div class="form-card">
+  <h3>Adicionar remédio</h3>
+  <form method="POST" action="{{ url_for('remedios.adicionar') }}" class="form form-inline">
+    <div class="campo">
+      <label>Nome</label>
+      <input type="text" name="nome" placeholder="Ex: Losartana" required>
+    </div>
+    <div class="campo">
+      <label>Dose</label>
+      <input type="text" name="dose" placeholder="Ex: 1 comprimido">
+    </div>
+    <div class="campo">
+      <label>Horários</label>
+      <input type="text" name="horarios" placeholder="Ex: 08:00, 20:00">
+    </div>
+    <div class="campo">
+      <label>Instruções (opcional)</label>
+      <input type="text" name="instrucoes" placeholder="Ex: tomar com água">
+    </div>
+    <button type="submit" class="btn-primario">Adicionar</button>
+  </form>
+</div>
+
+{% if remedios %}
+<div class="lista-remedios">
+  {% for r in remedios %}
+    <div class="remedio-card">
+      <div class="remedio-info">
+        <strong>{{ r['nome'] }}</strong>
+        <span>{{ r['dose'] }} • {{ r['horarios'] }}</span>
+        {% if r['instrucoes'] %}<span class="instrucoes">{{ r['instrucoes'] }}</span>{% endif %}
+      </div>
+      <form method="POST" action="{{ url_for('remedios.remover', remedio_id=r['id']) }}">
+        <button type="submit" class="btn-perigo" onclick="return confirm('Remover {{ r['nome'] }}?')">Remover</button>
+      </form>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+  <p class="vazio">Nenhum remédio cadastrado ainda.</p>
+{% endif %}
+
+{% endblock %}
